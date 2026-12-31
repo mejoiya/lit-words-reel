@@ -1,16 +1,14 @@
 ---
 name: lit-words-reel
 description: >-
-  Edit a talking-head video into a "lit words" reel: the spoken words are lamps in the speaker's own room. Each word arrives
-  grey, switches on, throws warm light on the room and the body, and curves round the head, chest or lap. One word per sentence
-  is deep red. The camera drifts all the time with soft ease in and ease out, cuts pull focus, and small hand-made graphics
-  (selection box, light sign, enlarged eyes, flying paper, neon logo) act out the meaning. Real footage plus text, almost no b-roll.
-  Built as code (WebGL2 page) and rendered to a vertical MP4. Use it whenever someone wants glowing or lit text on their own talking video:
-  "make the words glow", "text that lights up as I speak", "smooth ease in ease out text animation", "warm glowing captions around my body",
-  "red and white words", "silhouette flash cuts", "neon logo behind me", "edit it like the lit words reel", "premium agency text edit in my real room".
-  Also use it to analyse such a reel, to storyboard this edit from a script, or to fix one whose text pops, whose glow looks cheap or whose camera
-  feels stiff. If words should stand fixed in a room and one camera flies between them, use pinned-type-reel. If every sentence needs a new
-  invented place, use small-worlds-reel. Not for plain subtitles, not for films without a speaker.
+  Edit a talking-head video into a "lit words" reel: the spoken words are lamps in the speaker's own room. Each word arrives grey,
+  switches on, throws warm light on the room and body, and curves round the head, chest or lap; one word per thought is deep red.
+  The camera drifts with soft ease in and out, cuts pull focus, small graphics (selection box, light sign, enlarged eyes, paper, neon logo)
+  act out the meaning. Built as code (WebGL2), rendered to a vertical MP4. Use it whenever someone wants glowing or lit text on their own
+  talking video: "make the words glow", "text lights up as I speak", "smooth ease in ease out text", "warm captions around my body",
+  "silhouette flash cuts", "neon logo behind me", "lit words". Also to analyse or storyboard such an edit, or to fix one whose text pops,
+  glow looks cheap or camera feels stiff. For one camera flying between words fixed in a room use pinned-type-reel; for a new invented place
+  per sentence use small-worlds-reel. Not for plain subtitles or films without a speaker.
 ---
 
 # Lit words reel
