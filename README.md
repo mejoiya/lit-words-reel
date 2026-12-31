@@ -15,7 +15,7 @@ You give Claude your clip. It plans the edit, writes it as code (a WebGL page), 
 
 - **Light, not blur.** The letters stay sharp. The halo turns from cream to amber, dies off within 35 pixels, and falls on the room behind it.
 - **A thing carries every cut.** It is in the old shot before the cut and stays in the new one. Each cut has a reason you can say in one sentence: [cuts.md](skills/lit-words-reel/references/cuts.md).
-- **Every cut is a new picture.** Other size, other place, other colour. That, and not camera speed, is what feels fast: [pictures.md](skills/lit-words-reel/references/pictures.md).
+- **New view, same world.** Every cut changes the distance, but the room, its light and the things in it stay, and the camera keeps its direction: [pictures.md](skills/lit-words-reel/references/pictures.md).
 - **Paper you believe.** Bent, with light running over it, small print, torn fibre. The tear happens in held steps.
 - **Three depths and a moving focus.** Soft room, sharp speaker, something at the lens.
 - **Grey, then on.** Two or three dull frames before the light. That is the whole trick behind "it lights up as I speak".
@@ -59,7 +59,7 @@ Best footage: vertical, sitting, head to lap in frame, a wall that is not white,
 skills/lit-words-reel/
   SKILL.md                    workflow, the rules that decide whether it works, checklist
   references/cuts.md          every cut of the studied reel and its reason, cut carriers, depth, paper, texture
-  references/pictures.md      why it feels fast: which pictures to collect, shot sizes, tempo, joins
+  references/pictures.md      fast and still one film: one room, shot sizes, ways out and back, direction at cuts
   references/psychology.md    why each thing is there; choosing red words, graphics and light levels
   references/look.md          type, curves, colour, the measured glow
   references/motion.md        how a word switches on, camera curve, cuts, graphics

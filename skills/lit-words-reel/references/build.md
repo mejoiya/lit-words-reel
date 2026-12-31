@@ -32,6 +32,7 @@ python scripts/mix.py take.mp4 song.mp3 30.6 build/mix.wav --end 28.6
 WAV=build/mix.wav node scripts/render.mjs 3 build/film.mp4        # start it as its own process
 python scripts/check.py build/film.mp4 28.6                       # movement, frozen or black frames, loudness
 python scripts/variety.py build/film.mp4 build/shots.jpg          # one frame per shot: is every cut a new picture?
+python scripts/join.py build/film.mp4 build/joins.jpg 31,77,104      # does the movement go through the cuts?
 python scripts/strip.py ref.mp4 out.jpg 0 60 2 10 216             # contact sheet of a video, to study a reference
 ```
 
@@ -108,7 +109,8 @@ Ease: `'cam'` (default), `'lin'` for holds, `'out'`, `'in'`, `'io'`.
 
 | Symptom | Cause and fix |
 |---|---|
-| Cuts feel slow although the numbers match the reference | neighbouring shots show the same view. Run `variety.py`, change subject size, place or colour. Read pictures.md |
+| Cuts feel slow although the numbers match the reference | neighbouring shots show the same view. Run `variety.py`, change the size of the person or go through an object. Read pictures.md |
+| The film falls apart into single pictures | too many places, objects that appear once, camera turning round at cuts. One room function for all shots, see pictures.md; check with `join.py` |
 | Straight line where the body ends | `floor()` in the background colour, starting about 340 px above the line, or a desk in front |
 | Printed text and spoken word lie over each other on a page | leave the printed lines out where the spoken words land |
 | It looks like captions on a video | no carriers, no near plane, room too bright. Read cuts.md, use `planes()` and `room.py` |

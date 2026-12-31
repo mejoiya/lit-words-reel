@@ -18,7 +18,7 @@ The words light that room, so they seem to be in it.
 The second idea holds the film together: **a thing carries every cut.** A print, a sheet, a figure, a frame enters the old shot early, soft at the lens, and the next shot begins inside it.
 Lit words with plain cuts and flat rectangles are only half of this style, and people see at once that it is not the same.
 
-The third idea gives it speed: **every cut shows a different picture.** A camera that moves a lot over the same view still feels slow.
+The third idea gives it speed without breaking it: **every cut shows a different view of the same world.** The same view again feels slow, a new place at every cut destroys the continuity.
 
 Read these when you reach the step that needs them:
 
@@ -26,7 +26,7 @@ Read these when you reach the step that needs them:
 |---|---|
 | `references/psychology.md` | before planning: why the editor does each thing, the emotional arc, how to pick the red word and the graphic |
 | `references/cuts.md` | **before the shot table**: every cut of the studied reel with its reason, what can carry a cut, depth and focus, paper, texture |
-| `references/pictures.md` | **before the shot table**: why the reel feels fast, which pictures to collect, shot sizes, tempo |
+| `references/pictures.md` | **before the shot table**: fast and still one film: one home room, shot sizes, the way out and back, camera direction at cuts |
 | `references/look.md` | before styling: fonts, sizes, colours, the glow with its measured falloff, light on the speaker |
 | `references/motion.md` | before animating: how a letter switches on, camera easing, focus pulls, cuts, all measured |
 | `references/build.md` | before touching code: setup, commands, every block with its options, known problems |
@@ -41,8 +41,8 @@ Read these when you reach the step that needs them:
 2. **Get the words** with `transcribe.py`. Correct names and mixed-language spelling by hand, list the lines you are unsure of.
 3. **Split the speech into shots**, one thought each, 1 to 3 seconds.
 4. **Write the shot table before any code**, one row per shot:
-   time | words | red word | feeling | where the words sit on the body | graphic that acts out the word | camera in or out, and why | **what carries the cut out of this shot, and why here** | what is near the lens | **subject size, place, colour**.
-   Two of the last three must change from row to row. Aim for 8 to 12 different pictures in 10 to 15 s, see `references/pictures.md`.
+   time | words | red word | feeling | where the words sit on the body | graphic that acts out the word | camera in or out, and why | **what carries the cut out of this shot, and why here** | what is near the lens | **subject size** | **home or away, and through which thing** | **camera direction at the cut**.
+   The size changes from row to row, the room stays, the direction goes on. See `references/pictures.md`.
    Collect the objects first: ask for or find the speaker's own stills, pages, screens and tools. They become the prints, the sheets and the picture inside the tear. Ask for other camera angles too: wide, side, hands.
 5. **Show the table to the person** if the material allows it. It is cheap to change here and expensive later.
 6. **Cut the speaker out** with `matte.py`, track the head with `head.py`, relight the room with `room.py`, tear the paper with `tear.py`.
@@ -79,13 +79,14 @@ Read these when you reach the step that needs them:
 15. **Three planes, always.** Soft room, sharp person, something very soft near the lens. Use `planes()`. A sharp wall right behind the person looks like a sticker on a photo.
 16. **Focus is a pointer.** Once per film it leaves the face and lands on the thing that matters.
 17. **Paper is bent, lit and printed.** Curl, moving band of light, shadow, small print. Tears happen in held steps with a flash, never as a smooth opening.
-18. **Every cut changes the picture.** Subject size, place, colour: at least two of the three. About every third shot is without the speaker.
+18. **Change the view, keep the world.** One room for the whole film, seen from different distances. Leave it only through a thing that is in it, at most every third shot, and go home after. The camera never turns round at a cut.
 19. **Low-key room.** Darker than the raw footage, one direction of light, one warm lamp far behind. Without that there is nothing for the words to light.
 
 ## Checklist for the frames
 
 - Each cut: can you name the thing that carries it and say in one sentence why it is there?
-- `variety.py` sheet next to the one of the reference: are any two neighbours the same view?
+- `variety.py` sheet next to the one of the reference: are any two neighbours the same view? Is it still one place?
+- `join.py` sheet: does the movement go on through every cut?
 - Each shot: what is near the lens? Does it move faster than the person?
 - No coloured or paper background empty for more than 10 frames.
 
