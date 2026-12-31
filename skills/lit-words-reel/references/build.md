@@ -27,9 +27,11 @@ python scripts/room.py cut assets build/head.js 0 300             # cut-outs gra
 node scripts/snap.mjs build/check.jpg 20 0:240:2                  # frame numbers, not seconds. SCALE=.4 for a closer look, FAST=1 for drafts
 node scripts/one.mjs 85 build/f85.png                             # one frame at full size
 python scripts/glow.py build/f85.png 300,880,780,1010             # light round one white word on a dark place (x0,y0,x1,y1)
+python scripts/song.py song.mp3 28.6 1.8,3.2,4.6                   # where the song should start so that its hits meet the cuts
 python scripts/mix.py take.mp4 song.mp3 30.6 build/mix.wav --end 28.6
 WAV=build/mix.wav node scripts/render.mjs 3 build/film.mp4        # start it as its own process
 python scripts/check.py build/film.mp4 28.6                       # movement, frozen or black frames, loudness
+python scripts/variety.py build/film.mp4 build/shots.jpg          # one frame per shot: is every cut a new picture?
 python scripts/strip.py ref.mp4 out.jpg 0 60 2 10 216             # contact sheet of a video, to study a reference
 ```
 
@@ -71,6 +73,7 @@ Ease: `'cam'` (default), `'lin'` for holds, `'out'`, `'in'`, `'io'`.
 |---|---|---|
 | Whole picture | `scene(t, out, { back, fore, grade: { sat, mul, dot }, light, sil })` | `back` is hidden by the speaker, `fore` is in front. `grade` never touches the words. `sil: [[0, 2, RED, 0, .5], [2, 5, '#ffffff', 2.2]]` = frames of this shot, colour, white light, red light |
 | Whole picture in three depths | `planes(t, out, { back, fore, near, grade, light, sil, rim, bg })` | **the normal choice.** Room far behind and always soft, speaker, things at the lens. Needs `plate.jpg` without the speaker |
+| Any picture, speaker at any size, hidden lower edge | `still(out, key, x, y, w, {...})`, `anywhere(out, x, y, faceWidth, {...})`, `floor(out, y, colour)` | for shots in other places and sizes, see pictures.md. They push into `out` themselves |
 | Focus | camera keys `fz` (z that is sharp), `ap` (how soft the rest is, 46 normal, 64 strong) | move `fz` to the z of a `present()` sheet |
 | Bent paper | `page(texture, w, h, frame, { R, spec, sw, sp, bl })` returns pictures: `out.push(...page(...))` | `R` radius of the curl, `spec` where the band of light is (-1 to 1) |
 | Line of words | `say([[word, time, style?], ...], style, path, { gap, al, z, shadow, em })` | style: `f` font, `size`, `fill`, `ent`, `track`, `lit` |
@@ -105,6 +108,9 @@ Ease: `'cam'` (default), `'lin'` for holds, `'out'`, `'in'`, `'io'`.
 
 | Symptom | Cause and fix |
 |---|---|
+| Cuts feel slow although the numbers match the reference | neighbouring shots show the same view. Run `variety.py`, change subject size, place or colour. Read pictures.md |
+| Straight line where the body ends | `floor()` in the background colour, starting about 340 px above the line, or a desk in front |
+| Printed text and spoken word lie over each other on a page | leave the printed lines out where the spoken words land |
 | It looks like captions on a video | no carriers, no near plane, room too bright. Read cuts.md, use `planes()` and `room.py` |
 | Word at the edge is cut only in some frames | the camera zooms during the shot. Check first, middle and last frames; keep words between x 60 and 1020 at the closest zoom |
 | Words vanish behind the table or the bars | they are earlier in `fore` than `table()`, or the bars closed over them. Table first, words that come after the bars between y 460 and 1460 |

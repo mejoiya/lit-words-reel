@@ -18,12 +18,15 @@ The words light that room, so they seem to be in it.
 The second idea holds the film together: **a thing carries every cut.** A print, a sheet, a figure, a frame enters the old shot early, soft at the lens, and the next shot begins inside it.
 Lit words with plain cuts and flat rectangles are only half of this style, and people see at once that it is not the same.
 
+The third idea gives it speed: **every cut shows a different picture.** A camera that moves a lot over the same view still feels slow.
+
 Read these when you reach the step that needs them:
 
 | File | Read it |
 |---|---|
 | `references/psychology.md` | before planning: why the editor does each thing, the emotional arc, how to pick the red word and the graphic |
 | `references/cuts.md` | **before the shot table**: every cut of the studied reel with its reason, what can carry a cut, depth and focus, paper, texture |
+| `references/pictures.md` | **before the shot table**: why the reel feels fast, which pictures to collect, shot sizes, tempo |
 | `references/look.md` | before styling: fonts, sizes, colours, the glow with its measured falloff, light on the speaker |
 | `references/motion.md` | before animating: how a letter switches on, camera easing, focus pulls, cuts, all measured |
 | `references/build.md` | before touching code: setup, commands, every block with its options, known problems |
@@ -38,15 +41,16 @@ Read these when you reach the step that needs them:
 2. **Get the words** with `transcribe.py`. Correct names and mixed-language spelling by hand, list the lines you are unsure of.
 3. **Split the speech into shots**, one thought each, 1 to 3 seconds.
 4. **Write the shot table before any code**, one row per shot:
-   time | words | red word | feeling | where the words sit on the body | graphic that acts out the word | camera in or out, and why | **what carries the cut out of this shot, and why here** | what is near the lens.
-   Collect the objects first: ask for or find the speaker's own stills, pages, screens and tools. They become the prints, the sheets and the picture inside the tear.
+   time | words | red word | feeling | where the words sit on the body | graphic that acts out the word | camera in or out, and why | **what carries the cut out of this shot, and why here** | what is near the lens | **subject size, place, colour**.
+   Two of the last three must change from row to row. Aim for 8 to 12 different pictures in 10 to 15 s, see `references/pictures.md`.
+   Collect the objects first: ask for or find the speaker's own stills, pages, screens and tools. They become the prints, the sheets and the picture inside the tear. Ask for other camera angles too: wide, side, hands.
 5. **Show the table to the person** if the material allows it. It is cheap to change here and expensive later.
 6. **Cut the speaker out** with `matte.py`, track the head with `head.py`, relight the room with `room.py`, tear the paper with `tear.py`.
 7. **Build one shot, look at it at full size, then the rest.** Copy `template/`, replace the shots.
 8. **Look at every second frame** with `snap.mjs` and go through the checklist. One frame a second hides everything that matters.
    If there is a reference, put its frames and yours side by side: light, depth, paper, cut. Correct the largest difference first.
 9. **Measure the light** with `glow.py` on a white word that stands on something dark.
-10. **Render** with `render.mjs` as its own process, mix with `mix.py`, measure with `check.py`.
+10. **Render** with `render.mjs` as its own process, find the start of the song with `song.py`, mix with `mix.py`, measure with `check.py`.
 11. **Hand over** a version with music and a voice-only version, and list everything invented (signs, papers, numbers, logo).
     Say plainly that the sound was measured and not heard.
 
@@ -75,11 +79,13 @@ Read these when you reach the step that needs them:
 15. **Three planes, always.** Soft room, sharp person, something very soft near the lens. Use `planes()`. A sharp wall right behind the person looks like a sticker on a photo.
 16. **Focus is a pointer.** Once per film it leaves the face and lands on the thing that matters.
 17. **Paper is bent, lit and printed.** Curl, moving band of light, shadow, small print. Tears happen in held steps with a flash, never as a smooth opening.
-18. **Low-key room.** Darker than the raw footage, one direction of light, one warm lamp far behind. Without that there is nothing for the words to light.
+18. **Every cut changes the picture.** Subject size, place, colour: at least two of the three. About every third shot is without the speaker.
+19. **Low-key room.** Darker than the raw footage, one direction of light, one warm lamp far behind. Without that there is nothing for the words to light.
 
 ## Checklist for the frames
 
 - Each cut: can you name the thing that carries it and say in one sentence why it is there?
+- `variety.py` sheet next to the one of the reference: are any two neighbours the same view?
 - Each shot: what is near the lens? Does it move faster than the person?
 - No coloured or paper background empty for more than 10 frames.
 
@@ -92,4 +98,4 @@ Read these when you reach the step that needs them:
 - No empty sign, half-open box or stray dot on any frame that stays longer than 3 frames.
 - Text and faces stay out of the bottom 25 % and away from the buttons on the right of Instagram and TikTok.
 - `glow.py`: near the letters about (95, 82, 54) at 5 px, about (19, 15, 7) at 33 px.
-- `check.py`: about 20 to 30 % slow frames, sudden speed changes below 0.8 px, no frozen frames.
+- `check.py`: no frozen frames. Calm version: about 20 to 30 % slow frames, sudden speed changes below 0.8 px. A fast version (0.4 to 1 s per shot) measures higher, about 1.6 px and under 5 % slow frames.
