@@ -1,0 +1,14 @@
+{
+  "name": "lit-words-reel",
+  "owner": {
+    "name": "mejoiya"
+  },
+  "description": "A Claude skill for reels with words that light up, made from talking-head videos.",
+  "plugins": [
+    {
+      "name": "lit-words-reel",
+      "source": "./",
+      "description": "Turn a talking-head video into a reel whose words are lamps in the room."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "lit-words-reel",
+  "version": "1.0.0",
+  "description": "Edit a talking-head video into a reel where the spoken words are warm lamps in the speaker's own room: they switch on with the voice, light the wall and the body, and curve round the speaker under a camera that never stops.",
+  "author": {
+    "name": "mejoiya"
+  },
+  "homepage": "https://github.com/mejoiya/lit-words-reel",
+  "repository": "https://github.com/mejoiya/lit-words-reel",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "reels",
+    "kinetic-typography",
+    "motion-graphics",
+    "glow",
+    "webgl"
+  ]
+}
