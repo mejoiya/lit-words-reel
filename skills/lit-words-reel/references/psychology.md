@@ -6,6 +6,7 @@ The studied reel is a 24 s speech by one person in one room, plus a logo. It sel
 
 An invented world would say "look what we can render". This film says "this is a real person". So the footage is always there and only the words are staged.
 There are three short exceptions, one built picture each, and two of them come where the speaker talks about wasted money and endless posts. The real room is the honest place; leaving it means something.
+The film never simply leaves: an object from the sentence (a banknote, a sheet, a frame) takes the viewer out and brings them back. See [cuts.md](cuts.md).
 
 ## What each choice does to the viewer
 
@@ -21,6 +22,10 @@ There are three short exceptions, one built picture each, and two of them come w
 | A camera that never stops | Nothing gives the thumb a moment to leave. The drift is too slow to notice and stops the picture from feeling finished |
 | Soft start, long settle | A heavy, expensive camera. Linear moves feel like software, bounces feel like an app |
 | Focus pull at the cuts | The eye also needs a moment to focus. The cut feels like a blink |
+| An object enters before the cut and stays after it | The eye has met it already, so nobody feels a cut. Attention has no gap to leave through |
+| Focus leaves the face once, for a page | "Read this." It works because the face was sharp all the time before |
+| Paper, print dots, torn fibre | Hands and memory know paper. In a feed full of clean graphics a thing with an edge and a shadow feels expensive and true |
+| The shot becomes a framed card with camera gear in it | Showing how it is made is itself the proof that the speaker asks for |
 | Different lettering for "small" words | Script for warmth, tall capitals for weight. The type does the acting that the speaker does with the voice |
 
 ## The arc
@@ -51,6 +56,8 @@ thin signature script once for the most personal word.
 
 ## Mistakes that kill it
 
+- Lit words over plain cuts: that is a caption preset. The objects make it a film.
+- Props from a stock library that have nothing to do with the sentence.
 - Glow on everything. If all shines, nothing is said.
 - Glow as a wide blur of the text itself: foggy letters, "neon template" look.
 - Letters that fade from transparent or bounce.

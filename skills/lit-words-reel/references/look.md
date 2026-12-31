@@ -53,6 +53,12 @@ How the engine does it: every picture also writes how much light it gives off (`
 A person standing in front of a word hides its light, and defocus blurs the light too. `GLOW` in `engine.js` holds the three weights, `S.fx = t => ({ glow, amb })` changes them for one shot.
 Check with `glow.py`: the template gives 104, 77, 53, 37, 25, 16 (R) at 5, 9, 14, 21, 33 and 50 px.
 
+## The room
+
+Measured by eye on the studied reel: the room is about two stops darker than normal footage, shadows go to teal, skin stays warm, and light comes from one side. `room.py` does this: it takes the wall from the take itself,
+removes the speaker, puts slanted window light on it and grades the cut-outs to match (`lit/`). It is the speaker's real room with other light, so list it in the credits.
+Before the hand-over compare one frame with the original take: the face must be the same face, only darker.
+
 ## Light on the speaker
 
 `light` in `scene()` (0 to 1) darkens the picture a little and draws a warm rim on the cut-out. Use it with `neon()` or any lamp behind the speaker.
@@ -61,3 +67,4 @@ Check with `glow.py`: the template gives 104, 77, 53, 37, 25, 16 (R) at 5, 9, 14
 
 Best: vertical 4K, the speaker sitting, head to lap in frame, wall in a middle or dark tone with something on it, both hands visible, steady camera.
 Zooming out past the frame shows the footage mirrored. That works with walls, not with doors or faces near the edge.
+A landscape chest-up take works with `fit: 1.34, top: .34` and a `table()` in every shot.

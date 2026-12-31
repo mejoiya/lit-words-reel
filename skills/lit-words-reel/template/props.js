@@ -1,7 +1,7 @@
 /* props.js: the small graphics that act out a word. Each pushes pictures into `out`. Textures are painted once and kept. */
 window.PROPS = (() => {
 const { cl, lerp, E, sub, white, tex, rnd, FPS } = E3;
-const { paint, pic, rr, at, hex, shadowOf, F, step, crop, M, src, word, ink, B, scr, S, size, RED, INKRED, PAPER, WARM } = KIT;
+const { page, solid, paint, pic, rr, at, hex, shadowOf, F, step, crop, M, src, word, ink, B, scr, S, size, RED, INKRED, PAPER, WARM } = KIT;
 const TX = {}, once = (k, fn) => TX[k] = TX[k] || fn(), rgb = c => [...hex(c), 1], lamp = v => WARM.map(q => q * v);
 const flick = n => step(n, [.12, .7, .25, .9, 1.6, 1.3, 1.12, 1]);                    // a tube switching on
 const dot = () => once('dot', () => tex(paint(120, 120, q => { q.fillStyle = '#fff'; q.beginPath(); q.arc(60, 60, 56, 0, 7); q.fill(); })));
@@ -44,5 +44,36 @@ const field = (x, y, w, h, out, o = {}) => { const X = 2600, Y = 3600, T = once(
 
 /* flyball(): the last light. A ball thrown from a, up to `top`, down to b. Give the result to S.fx as `ball`: it is drawn over everything, also over the black */
 const flyball = (t, t0, d, a, top, b) => { const u = (t - t0) / d; if (u < 0 || u > 1) return [0, 0, 0, 0]; const x = lerp(a[0], b[0], u), k = .46, y = u < k ? lerp(a[1], top, E.out3(u / k)) : lerp(top, b[1], ((u - k) / (1 - k)) ** 2), sq = 1 + .25 * Math.abs(u < k ? 1 - u / k : (u - k) / (1 - k)); return [x, y, 31, sq]; };
-return { ticks, selbox, sparks, flashword, sign, swoosh, tiles, shatter, sheet, neon, neonOn, field, flyball, flick, lamp, dot, once, rgb };
+
+/* ---------- props that carry a cut ---------- */
+/* swallow(): a printed picture drifts in at the lens, very soft, and covers the frame by the end of the shot. retreat(): the same picture in the first frame of the next shot lets go of the lens
+   and stays in a corner. Together they are one movement, so nobody sees the cut. T = texture, w x h = its size */
+const swallow = (T, w, h, t, tEnd, out, o = {}) => { const d = o.d || .63, u = E.in2(cl((t - tEnd + d) / d)), a = o.from || [-420, 260, 640], b = o.to || [420, 700, 1190]; if (t >= tEnd - d) out.push(...page(T, w, h, sub(at(...a.map((v, i) => lerp(v, b[i], u))), { rz: lerp(-16, -9, u), ry: lerp(24, 6, u) }), { R: 620, sa: 0, spec: -.1 })); };
+const retreat = (T, w, h, t, t0, out, o = {}) => { const u = E.out3(cl((t - t0) / (o.d || .8))), a = o.from || [420, 700, 1130], b = o.to || [-90, 40, 280], e = t - t0; out.push(...page(T, w, h, sub(at(...a.map((v, i) => lerp(v, b[i], u))), { rz: lerp(-9, -14, u) + 1.2 * Math.sin(1.5 * e), ry: lerp(6, 26, u) }), { R: o.R || 520, bl: o.bl ?? 6, spec: .3 })); };
+/* adrift(): one sheet turning slowly in the air. Put 2 in `back` (z about -200) and 2 in `near` (z 170 to 450): the depth between them is what makes the room big */
+const adrift = (T, w, h, t, t0, x, y, z, rz, ry, ph, out) => { const e = t - t0, s = ph % 2 < 1 ? 1 : -1; out.push(...page(T, w, h, sub(at(x - 24 * s * e, y + 60 * e, z + 40 * e), { rz: rz + 14 * Math.sin(1.7 * e + ph), ry: ry + 50 * s * e, rx: 24 * Math.sin(2.1 * e + ph) }), { R: w * .42 * s, spec: .5 * Math.sin(2.4 * e + ph) })); };
+/* present(): the sheet that matters. It tumbles in from (a), uncurls, a band of light runs over it and it stands still enough to be read. Move the focus there in the camera keys: fz = its z */
+const present = (T, w, h, t, t0, d, a, b, out, o = {}) => { const e = E.io(cl((t - t0) / d)), n = t - t0; if (n < 0) return; out.push(...page(T, w, h, sub(at(lerp(a[0], b[0], e), lerp(a[1], b[1], e) + 8 * Math.sin(2 * n), b[2]), { rz: lerp(34, o.rz ?? 12, e) + 1.6 * Math.sin(1.8 * n), ry: lerp(-70, -14, e), rx: lerp(30, -10, e) }), { R: lerp(210, o.R || 640, e), spec: lerp(-.9, .22, E.out3(cl(n / (d * 1.5)))), sw: .13, sp: 1.2, sx: 30, sy: 50, sz: 90 })); };
+
+/* rip(): coloured paper fills the frame and tears in three held steps, one per time in `times`. Needs the pictures from tear.py, loaded as skin, tear0-2, tearw0-2.
+   inside(t, out) paints what is behind the paper. o.word lies across the lower edge at the third rip: white where it covers torn fibre, o.ink elsewhere. o.ghosts = dark print in the paper.
+   Give ripFx(t, times) to S.fx */
+const ripAt = (t, times) => times.filter(q => t >= q).length - 1, full = f => ({ r: [-700, -1150, 700, 1150], f });
+const ripFx = (t, times) => { const i = ripAt(t, times), n = i < 0 ? 99 : (t - times[i]) * FPS; return { fl: n < 4 ? [.10, .16, .30][i] * (1 - n / 4) : 0, vg: .5, amb: 1.4 }; };
+const rip = (t, times, inside, out, o = {}) => { const im = KIT.img, T_ = k => once('rip' + k, () => tex(im[k])), i = ripAt(t, times), j = [[0, 0, 0], [6, -5, .5], [-4, 6, -.4]][Math.max(0, i)], base = sub(at(540, 960, 0), { x: j[0], y: j[1], rz: j[2] }); solid('#0c0002', out);
+  if (i < 0) out.push({ t: T_('skin'), ...full(base) }); else { inside(t, out); out.push({ t: T_('tear' + i), ...full(base) }); }
+  if (o.ghosts) out.push({ t: once('gh' + o.ghosts, () => tex(paint(1400, 2300, q => { q.fillStyle = 'rgba(0,0,0,.34)'; q.filter = 'blur(2px)'; for (const [x, y, s] of [[90, 560, 150], [860, 300, 110], [120, 1990, 210], [900, 1880, 120]]) { q.save(); q.translate(x, y); q.rotate(-.1); q.scale(1, 1.6); q.font = `${s}px TC`; q.fillText(o.ghosts, 0, 0); q.restore(); } }))), ...full(sub(base, { z: 1 })) });
+  if (o.word && i >= 2) { const n = (t - times[2]) * FPS, a = step(n, [.35, .7, 1]), [wx, wy] = o.at || [330, 1800], mk = wh => once('rw' + o.word + wh, () => tex(paint(1400, 2300, q => { const dr = (dx, dy, c) => { q.save(); q.translate(wx + dx, wy + dy); q.transform(1, -.10, -.13, 1, 0, 0); q.scale(1.28, 2.05); q.font = `${o.size || 224}px TC`; q.letterSpacing = '-3px'; q.fillStyle = c; q.fillText(o.word, 0, 0); q.restore(); };
+      if (wh) { q.shadowColor = 'rgba(0,0,0,.45)'; q.shadowBlur = 10; q.shadowOffsetY = 5; dr(0, 0, '#fff'); q.shadowColor = 'transparent'; q.globalCompositeOperation = 'destination-in'; } else { for (let k = 16; k > 0; k--) dr(k * 4.4, -k * 1.1, k % 3 ? o.trail || '#a40410' : '#45000a'); dr(0, 0, o.ink || '#f20815'); q.globalCompositeOperation = 'destination-out'; } q.drawImage(im.tearw2, 0, 0, 1400, 2300); }, 1)));
+    out.push({ t: mk(0), ...full(sub(base, { z: 2 })), a, em: [.9 * Math.exp(-n / 4), .02, .03] }, { t: mk(1), ...full(sub(base, { z: 3 })), a, em: lamp(.35) }); } };
+
+/* card(): the shot shrinks into a printed card with round corners on coloured paper; a huge dark word is half hidden behind its lower edge. Push it LAST in `fore`: it covers everything outside the window */
+const card = (x, y, w, h, out, o = {}) => { const X = 2700, Y = 3700, C = o.c || '196,0,30', T = once('card' + [x, y, w, h], () => tex(paint(X, Y, q => { q.translate((X - 1080) / 2, (Y - 1920) / 2); q.fillStyle = '#1c1718'; q.fillRect(-X, -Y, 3 * X, 3 * Y); for (const [a, b, r, k] of [[-60, -80, 1150, .95], [120, 2060, 980, .55], [1180, 1500, 700, .25]]) { const g = q.createRadialGradient(a, b, 0, a, b, r); g.addColorStop(0, `rgba(${C},${k})`); g.addColorStop(1, `rgba(${C},0)`); q.fillStyle = g; q.fillRect(-X, -Y, 3 * X, 3 * Y); }
+    if (o.ghost) { q.save(); q.translate(540, y + h + 58); q.scale(1, 1.75); q.font = `${o.gs || 196}px TC`; q.textAlign = 'center'; q.fillStyle = 'rgba(0,0,0,.26)'; q.fillText(o.ghost, 0, 0); q.restore(); } q.globalCompositeOperation = 'destination-out'; q.fillStyle = '#000'; q.shadowColor = '#000'; q.shadowBlur = 5; rr(q, x, y, w, h, 58); q.fill(); q.shadowBlur = 0; q.globalCompositeOperation = 'source-over'; q.strokeStyle = 'rgba(255,240,225,.16)'; q.lineWidth = 3; rr(q, x, y, w, h, 58); q.stroke(); }, 1))); out.push({ t: T, r: [-X / 2, -Y / 2, X / 2, Y / 2], f: at(540, 960, 6) }); };
+
+/* table(): a dark table edge with prints lying on it. It gives the shot a near plane and hides the lower edge of a chest-up take. prints: [[picture, x, y, w, h, skew, turn], ...] in a 1900x1000 field */
+const table = (y, prints, out, o = {}) => { const T = once('table' + (o.key || ''), () => tex(paint(1900, 1000, q => { const g = q.createLinearGradient(0, 240, 0, 900); g.addColorStop(0, '#2b2622'); g.addColorStop(.35, '#1a1614'); g.addColorStop(1, '#0a0808'); q.fillStyle = g; q.fillRect(0, 232, 1900, 800); q.fillStyle = 'rgba(255,196,130,.22)'; q.fillRect(0, 232, 1900, 5); q.filter = 'brightness(.5) saturate(.85)'; for (const [im, x, py, w, h, k, r] of prints) { q.save(); q.translate(x, py); q.transform(1, 0, k, .46, 0, 0); q.rotate(r); q.shadowColor = '#000'; q.shadowBlur = 30; q.drawImage(im, -w / 2, -h / 2, w, h); q.restore(); } }))); out.push({ t: T, r: [-1235, -650, 1235, 650], f: at(620, y + 80, 170), bl: 2 }); };
+/* bokeh(): a warm lamp far behind, out of focus. One is enough */
+const bokeh = (x, y, r, out, a = 1) => out.push({ t: dot(), r: [-r, -r, r, r], f: at(x, y, -430), tint: [1, .80, .50, 1], a: .9 * a, bl: 16, em: [2.2 * a, 1.35 * a, .55 * a] });
+return { swallow, retreat, adrift, present, rip, ripFx, card, table, bokeh, ticks, selbox, sparks, flashword, sign, swoosh, tiles, shatter, sheet, neon, neonOn, field, flyball, flick, lamp, dot, once, rgb };
 })();

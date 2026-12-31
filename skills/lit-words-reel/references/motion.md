@@ -40,9 +40,18 @@ Picture movement over the whole film: median 1.13 px per frame at 180 px width, 
 - **Focus pull.** The first 5 to 6 frames after a cut go from soft to sharp, the last 2 to 4 frames get soft. `S.focus = [px in, frames, px out]`, default `[13, 7, 7]`.
 - **Silhouette cut.** The speaker is a flat red figure for 2 frames, then a white glowing one for 2 to 4, then the new shot. `sil` in `scene()`. First frames of the film and one more time.
 - **Hit.** The word flashes red, the picture gets 3 frames of soft white, sparks leave the corner. `flashword`, `S.fx fl`, `sparks`.
+- **Carried by an object**: print, tearing paper, sheet, card. See [cuts.md](cuts.md); this is the most important kind.
 - **Plain cut** with the focus pull: all others.
 
 Shots in the studied reel last 0.9 to 3 s, average about 1.8 s. Cuts follow the sentence; no steady beat was found under them.
+
+## Paper in motion
+
+- A sheet turns about 50 degrees a second and sways 14 degrees round it; each sheet with its own phase. Near sheets move faster on screen by themselves because of the depth.
+- The sheet to be read: 28 frames from edge-on and tightly curled to nearly flat, soft start and long settle, then a drift of 1 to 2 degrees.
+- The print at the lens: it starts slowly 19 frames before the cut and is fastest on the cut (`E.in2`), then backs off in 24 frames with a long settle (`E.out3`).
+- Rips: three held states, 10 to 14 frames each, each with a flash of 3 to 4 frames. Put each on a spoken word.
+- Black bars close in 18 frames and are closed before the page can be read.
 
 ## Graphics
 
